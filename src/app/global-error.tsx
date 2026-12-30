@@ -19,17 +19,17 @@ export default function GlobalError({
 
   return (
     <html lang="en">
-      <body>
+      <body className="bg-canvas text-ink">
         <main className="min-h-screen grid place-items-center p-6">
           <div className="text-center max-w-md">
-            <h1 className="text-3xl font-bold">Something went wrong</h1>
-            <p className="mt-2 text-neutral-600">
+            <h1 className="text-3xl font-bold text-brand-strong">Something went wrong</h1>
+            <p className="mt-2">
               We hit an unexpected error. You can try again or go back home.
             </p>
 
             {/* Show a tiny hint for debugging in dev */}
             {process.env.NODE_ENV === "development" && error?.digest && (
-              <p className="mt-3 text-xs text-neutral-500">
+              <p className="mt-3 text-xs">
                 Error digest: {error.digest}
               </p>
             )}

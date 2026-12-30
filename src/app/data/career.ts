@@ -3,14 +3,45 @@ export type Experience = {
   company: string;
   role: string;
   years: string;
-  logo: string;   // Next/Image tip: allow remote domains in next.config.js if needed
+  location?: string;
+  logo: string;
   summary: string;
   bullets?: string[];
   tech?: string[];
 };
 
 export const EXPERIENCES: Experience[] = [
-  
+  {
+    id: "f1-ai-racer",
+    company: "F1 AI Racer ML/AI Research",
+    role: "President",
+    years: "Oct. 2026–Present",
+    location: "Orlando, FL",
+    logo: "/career/f1-ai-racer.png",
+    summary:
+      "Direct an autonomous systems research group and registered student organization of 40+ members. Lead software and hardware teams that design, program, and race custom 1/10-scale F1TENTH vehicles.",
+    bullets: [
+      "Engineered a reactive navigation pipeline in ROS 2 using Follow-the-Gap. It processes 2D LiDAR scans at 40 Hz to find the largest navigable gap and publishes Ackermann drive commands at speeds of 5.0+ m/s.",
+      "Developed an Autonomous Emergency Braking (AEB) node in Python/C++ that triggers when time to collision falls below 0.35 seconds. The vehicle stopped within 15 cm of moving obstacles, with a 0% collision rate during obstacle tests.",
+      "Benchmarked navigation algorithms in simulation and on a physical 1/10-scale track. Tuned the PID controller and reduced control loop latency to under 25 ms, cutting average lap times by 18%.",
+    ],
+    tech: ["ROS 2", "Python", "C++", "LiDAR", "PID control", "F1TENTH"],
+  },
+  {
+    id: "ucf-health-aphasia-house",
+    company: "UCF Health Aphasia House",
+    role: "Software Engineer",
+    years: "Aug 2026–Present",
+    logo: "/career/aphasiaimg.jpg",
+    summary:
+      "Lead development of a browser-based React app for mood and well-being check-ins for people with aphasia across phones, tablets, and computers.",
+    bullets: [
+      "Integrate textbee.dev reminders to support patient check-ins between therapy sessions",
+      "Develop passkey-based sign-in to simplify access to returning patient profiles",
+      "Turn feedback from 12+ users and researchers into accessible navigation, visual cues, and check-in flows",
+    ],
+    tech: ["React", "WebAuthn", "Passkeys", "textbee.dev", "Accessibility"],
+  },
   {
     id: "carmax",
     company: "CarMax",

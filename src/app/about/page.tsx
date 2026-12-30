@@ -21,11 +21,10 @@ export default function AboutPage() {
     <main className="page-shell relative min-h-screen overflow-x-hidden">
       {/* ---------- Intro ---------- */}
       <section className="fade-onload mx-auto mb-8 max-w-4xl pt-8">
-        <h1 className="mb-4 text-h1 font-semibold text-brand">About</h1>
+        <h1 className="mb-4 text-h1 font-medium tracking-tight text-brand-strong">About</h1>
         <Typewriter
           text={`This is a little timeline that showcases my life up until now. Enjoy :)...`}
-          design="text-ink/80 text-body leading-relaxed min-h-[5rem] sm:min-h-[3.5rem]
-                  bg-brand/[0.06] border border-brand/20 rounded-xl px-4 py-3 shadow-sm"
+          design="intro-panel text-ink text-body leading-relaxed min-h-[5rem] sm:min-h-[3.5rem]"
         />
         <div className="mt-4 h-px bg-gradient-to-r from-transparent via-brand/20 to-transparent" />
       </section>

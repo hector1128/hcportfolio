@@ -8,16 +8,16 @@
    brand-soft, ink, on-brand.
    ============================================================ */
 @theme {
-  --color-canvas: #f6eee6; /* page background */
-  --color-surface: #e7dfd8; /* cards, tiles */
-  --color-surface-raised: #fbf8f5; /* modals, sheets */
+  --color-canvas: #220000; /* page background */
+  --color-surface: #321313; /* cards, tiles */
+  --color-surface-raised: #411d1c; /* modals, sheets */
 
-  --color-brand: #6f4e37; /* primary brown */
-  --color-brand-strong: #4b3526; /* headings */
-  --color-brand-soft: #8c6a55; /* muted text, borders */
+  --color-brand: #decd83; /* gold accent */
+  --color-brand-strong: #ffffff; /* headings */
+  --color-brand-soft: #c4b490; /* muted text, borders */
 
-  --color-ink: #5b3a29; /* body text */
-  --color-on-brand: #e7dfd8; /* text on brown surfaces */
+  --color-ink: var(--color-brand); /* body text */
+  --color-on-brand: #24100c; /* text on gold controls */
 
   --font-sans: var(--font-poppins);
 
@@ -33,6 +33,44 @@
 body {
   background: var(--color-canvas);
   color: var(--color-ink);
+}
+
+body { isolation: isolate; min-height: 100svh; }
+.portfolio-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--color-canvas);
+}
+.topology-host { position: absolute; inset: 0; }
+.intro-panel {
+  border: 1px solid color-mix(in srgb, var(--color-brand) 27%, transparent);
+  border-radius: .75rem;
+  padding: .75rem 1rem;
+  background: var(--color-surface);
+}
+.hero-title { font-size: clamp(3rem, 7vw, 5.75rem); }
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: .35rem;
+  left: 25%;
+  right: 25%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+}
+nav a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+:where(a,button):focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  nav a::after { transition: transform 180ms ease; }
+  .hero-title { animation: title-reveal .55s ease-out backwards; }
+  @keyframes title-reveal {
+    from { opacity: 0; clip-path: inset(0 0 90%); transform: translateY(.18em); }
+    to { opacity: 1; clip-path: inset(0); transform: none; }
+  }
 }
 
 /* ============================================================
@@ -68,18 +106,6 @@ body {
 /* ============================================================
    Animation
    ============================================================ */
-@keyframes dotmove {
-  0% {
-    transform: translate(0px, 0px);
-  }
-  100% {
-    transform: translate(32px, 32px);
-  }
-}
-.animate-dotmove {
-  animation: dotmove 8s linear infinite;
-}
-
 @keyframes blink {
   to {
     visibility: hidden;
@@ -153,8 +179,6 @@ body {
     transition: none;
     transform: none;
   }
-  /* infinite full-screen SVG animation is a battery cost on phones */
-  .animate-dotmove,
   .animate-blink,
   .route-enter {
     animation: none;

@@ -57,10 +57,10 @@ export default function Card({
       <div className="w-full">
         <div
           className={[
-            "fade-onload group w-full overflow-hidden rounded-xl bg-brand text-on-brand shadow-lg transition-all duration-500",
+            "fade-onload group w-full overflow-hidden rounded-xl bg-surface text-ink shadow-lg transition-all duration-500",
             // hover never fires on touch, and iOS makes it stick after a tap,
             // so the colour swap is gated to devices that actually hover
-            "[@media(hover:hover)]:hover:bg-transparent [@media(hover:hover)]:hover:text-brand",
+            "[@media(hover:hover)]:hover:bg-surface-raised [@media(hover:hover)]:hover:text-brand",
             "active:scale-[0.99]",
             generated ? "scale-[0.99] opacity-95" : "",
           ].join(" ")}
@@ -80,7 +80,7 @@ export default function Card({
           </motion.div>
 
           <div className="p-5">
-            <h2 className="mb-2 text-h3 font-bold tracking-tight [@media(hover:hover)]:group-hover:text-brand">
+            <h2 className="mb-2 text-h3 font-bold tracking-tight text-brand-strong">
               {cardtitle}
             </h2>
             <p className="mb-4 font-normal [@media(hover:hover)]:group-hover:text-brand">
@@ -95,7 +95,7 @@ export default function Card({
                  touch, where that hover never fires, it read as plain text. */
               className="
                 relative inline-flex min-h-11 cursor-pointer items-center gap-2 overflow-hidden rounded-lg
-                border border-on-brand bg-on-brand px-4 py-2.5 text-sm font-semibold text-brand
+                border border-brand/35 bg-surface-raised px-4 py-2.5 text-sm font-semibold text-brand
                 shadow-[0_2px_6px_-1px_rgba(20,12,7,0.35)]
                 transition-[transform,box-shadow,color,background-color] duration-300 ease-out
                 active:scale-[0.97]
@@ -250,8 +250,8 @@ export function ReadMore({
           </motion.div>
 
           <motion.aside variants={itemVariants} className="sm:col-span-2">
-            <div className="rounded-2xl bg-white/80 p-4 ring-1 ring-brand/10">
-              <p className="text-sm font-semibold tracking-wide uppercase">
+            <div className="rounded-2xl bg-surface p-4 ring-1 ring-brand/10">
+              <p className="text-sm font-semibold tracking-wide uppercase text-brand-strong">
                 Highlights
               </p>
               <div className="mt-3 flex flex-wrap gap-2">

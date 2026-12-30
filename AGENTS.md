@@ -14,7 +14,7 @@ This is Hector Cordero's personal portfolio at https://hectorcordero.com/. It is
 ## Editing conventions
 
 - Keep page content in the existing typed data modules, and keep interactive state in client components. App Router pages/layout are server components unless they need browser APIs.
-- Reuse the existing `@theme` color/type tokens and `page-shell` spacing. The site uses a warm cream/brown palette and responsive layouts, including a fixed bottom nav on mobile and a pill nav on desktop.
+- Reuse the existing `@theme` color/type tokens and `page-shell` spacing. The site uses a dark oxblood, gold, and ivory palette and responsive layouts, including a fixed bottom nav on mobile and a pill nav on desktop.
 - Preserve keyboard, focus, reduced-motion, and small-screen behavior when changing cards, drawers, or animations. The About and Career details become mobile sheets; Projects uses separate mobile and desktop presentations.
 - Use `next/image` for local imagery and update the matching file in `public/` when changing an image path. Keep page metadata and the resume/social links accurate when changing public-facing content.
 - Keep `template.tsx`'s route animation fill mode compatible with fixed overlays; `globals.css` explains why `backwards` is used.

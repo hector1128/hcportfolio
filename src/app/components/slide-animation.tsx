@@ -64,7 +64,7 @@ export default function SlideOver({
       {/* Panel: bottom sheet on mobile, right drawer at md+ */}
       <motion.aside
         ref={dialogRef}
-        className="fixed z-50 flex flex-col bg-brand text-on-brand shadow-2xl
+        className="fixed z-50 flex flex-col bg-surface-raised text-ink shadow-2xl
                    inset-x-0 bottom-0 max-h-[88dvh] rounded-t-2xl border-t border-white/10
                    md:inset-x-auto md:top-0 md:right-0 md:h-dvh md:max-h-none md:w-[92vw] md:max-w-xl
                    md:rounded-t-none md:border-t-0 md:border-l"
@@ -82,11 +82,11 @@ export default function SlideOver({
 
         <header className="flex items-center justify-between gap-3 border-b border-white/10 p-4">
           <div className="min-w-0">
-            <h3 className="truncate text-h3 leading-tight font-bold">
+            <h3 className="text-h3 leading-tight font-bold text-brand-strong">
               {exp.company}
             </h3>
-            <p className="text-sm opacity-90">
-              {exp.role} • {exp.years}
+            <p className="text-sm">
+              {exp.role} • {exp.years}{exp.location && ` • ${exp.location}`}
             </p>
           </div>
           <button
@@ -117,7 +117,7 @@ export default function SlideOver({
           {exp.bullets && (
             <ul className="list-disc space-y-1 pl-5">
               {exp.bullets.map((b, i) => (
-                <li key={i} className="opacity-95">
+                <li key={i}>
                   {b}
                 </li>
               ))}
@@ -126,7 +126,7 @@ export default function SlideOver({
 
           {exp.tech && (
             <div>
-              <h4 className="mb-2 text-sm font-semibold tracking-wider uppercase opacity-90">
+              <h4 className="mb-2 text-sm font-semibold tracking-wider uppercase text-brand-strong">
                 Tech/Skills
               </h4>
               <div className="flex flex-wrap gap-2">

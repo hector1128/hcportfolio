@@ -1,42 +1,29 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 
 type Props = { text?: string; design?: string; speed?: number };
 
-export default function Typewriter({
-  text = "",
-  design = "",
-  speed = 40,
-}: Props) {
-  const [displayed, setDisplayed] = useState("");
-  const [showCursor, setShowCursor] = useState(true);
+export default function Typewriter({ text = "", design = "", speed = 40 }: Props) {
+  const reduced = useReducedMotion();
+  const [count, setCount] = useState(0);
 
   useEffect(() => {
-    setDisplayed("");
+    if (reduced) return;
     let i = 0;
+    setCount(0);
     const id = setInterval(() => {
-      i++;
-      setDisplayed(text.slice(0, i));
+      setCount(++i);
       if (i >= text.length) clearInterval(id);
     }, speed);
     return () => clearInterval(id);
-  }, [text, speed]);
-
-  useEffect(() => {
-    const id = setInterval(() => setShowCursor((v) => !v), 500);
-    return () => clearInterval(id);
-  }, []);
+  }, [reduced, text, speed]);
 
   return (
-    <p className={design} aria-label={text}>
-      {displayed}
-      <span className="inline-block w-2 text-brand">
-        {showCursor ? (
-          <span className="animate-blink">|</span>
-        ) : (
-          <span>&nbsp;</span>
-        )}
-      </span>
+    <p className={design}>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden>{reduced ? text : text.slice(0, count)}</span>
+      {!reduced && count < text.length && <span aria-hidden className="animate-blink text-brand">|</span>}
     </p>
   );
 }

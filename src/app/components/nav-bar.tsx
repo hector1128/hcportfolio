@@ -86,7 +86,7 @@ export default function NavBar() {
       {/* ---------- Mobile: fixed bottom tab bar ---------- */}
       <nav
         aria-label="Primary"
-        className="pb-safe fixed inset-x-0 bottom-0 z-50 border-t border-white/15 bg-brand/95 backdrop-blur-md md:hidden"
+        className="pb-safe fixed inset-x-0 bottom-0 z-50 border-t border-white/15 bg-surface/95 backdrop-blur-md md:hidden"
       >
         <ul className="grid grid-cols-4">
           {ITEMS.map((item) => {
@@ -98,14 +98,14 @@ export default function NavBar() {
                   aria-current={active ? "page" : undefined}
                   className={[
                     // min-h-16 = 64px, well above the 44px touch floor
-                    "relative flex min-h-16 flex-col items-center justify-center gap-1.5 px-1 text-on-brand transition-opacity",
+                    "relative flex min-h-16 flex-col items-center justify-center gap-1.5 px-1 text-brand-strong transition-opacity",
                     active ? "opacity-100" : "opacity-60",
                   ].join(" ")}
                 >
                   <span
                     aria-hidden
                     className={[
-                      "absolute inset-x-0 top-0 mx-auto h-0.5 w-10 rounded-full bg-on-brand transition-opacity",
+                      "absolute inset-x-0 top-0 mx-auto h-0.5 w-10 rounded-full bg-brand transition-opacity",
                       active ? "opacity-100" : "opacity-0",
                     ].join(" ")}
                   />
@@ -128,7 +128,7 @@ export default function NavBar() {
       {/* ---------- Desktop: centered pill bar ---------- */}
       <nav
         aria-label="Primary"
-        className="fade-onload mx-4 mt-6 hidden max-w-4xl rounded-xl bg-brand p-2 font-sans font-bold shadow-2xl md:mx-auto md:flex md:flex-wrap md:justify-center md:gap-2 md:text-lg"
+        className="fade-onload mx-4 mt-6 hidden max-w-4xl rounded-xl border border-brand/25 bg-surface/95 p-2 font-sans font-bold shadow-2xl md:mx-auto md:flex md:flex-wrap md:justify-center md:gap-2 md:text-lg"
       >
         {ITEMS.map((item) => {
           const active = isActive(item.href);
@@ -138,11 +138,11 @@ export default function NavBar() {
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={[
-                "rounded-lg px-4 py-2 transition-all duration-200",
-                "hover:scale-105 hover:drop-shadow-[0_0_8px_white]",
+                "relative rounded-lg px-4 py-2 transition-all duration-200",
+                "hover:bg-brand/10",
                 active
-                  ? "bg-on-brand/15 text-on-brand"
-                  : "text-on-brand/75 hover:text-on-brand",
+                  ? "bg-brand/15 text-brand-strong"
+                  : "text-brand-strong/75 hover:text-brand-strong",
               ].join(" ")}
             >
               {item.label}

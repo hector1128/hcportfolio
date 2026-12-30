@@ -7,19 +7,17 @@ export default function PillGrid({
 }) {
   return (
     <section>
-      <h3 className="text-lg font-semibold mb-3">{title}</h3>
-      <div className="rounded-2xl bg-surface ring-1 ring-brand/10 p-4 shadow-[0_10px_24px_-12px_rgba(91,58,41,0.25)]">
-        <div className="flex flex-wrap gap-2">
-          {items.map((item) => (
-            <span
-              key={item}
-              className="px-3 py-1 rounded-full text-sm bg-white/70 text-brand ring-1 ring-black/5"
-            >
-              {item}
-            </span>
-          ))}
-        </div>
-      </div>
+      <h3 className="mb-3 text-lg font-semibold text-brand-strong">{title}</h3>
+      <ul className="flex flex-wrap gap-2">
+        {items.map((item) => (
+          <li
+            key={item}
+            className="rounded-full bg-surface-raised px-3 py-1 text-sm text-brand"
+          >
+            {item}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

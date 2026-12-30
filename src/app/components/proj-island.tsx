@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState } from "react";
-import Image from "next/image";
+import { useId, useState } from "react";
+import Image, { type StaticImageData } from "next/image";
 import {
-  LayoutGroup,
   AnimatePresence,
   motion,
   useReducedMotion,
@@ -14,7 +13,7 @@ export type Project = {
   id: string;
   title: string;
   blurb: string;
-  hero: string;
+  hero: StaticImageData;
   tags: string[];
   stack: string[];
   links?: { live?: string; repo?: string; case?: string };
@@ -53,7 +52,7 @@ function ProjectLinks({
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg border border-brand
-                     bg-transparent px-4 py-2.5 font-medium text-brand transition hover:bg-brand/10
+                     bg-surface-raised px-4 py-2.5 font-medium text-brand transition hover:bg-brand/10
                      focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2
                      focus-visible:ring-offset-canvas focus-visible:outline-none sm:flex-none"
         >
@@ -70,7 +69,7 @@ function Tags({ tags }: { tags: string[] }) {
       {tags.slice(0, 6).map((tag) => (
         <span
           key={tag}
-          className="rounded-full bg-surface px-2.5 py-1 text-xs text-brand ring-1 ring-black/10"
+          className="rounded-full bg-surface-raised px-2.5 py-1 text-xs text-brand ring-1 ring-brand/15"
         >
           {tag}
         </span>
@@ -112,13 +111,12 @@ function MobileList({
                          focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none
                          active:bg-brand/5"
             >
-              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-canvas">
+              <div className="w-20 shrink-0 overflow-hidden rounded-lg bg-surface-raised">
                 <Image
                   src={p.hero}
                   alt=""
-                  fill
-                  className="object-cover"
-                  sizes="64px"
+                  className="block h-auto w-full"
+                  sizes="80px"
                 />
               </div>
               <div className="min-w-0 flex-1">
@@ -126,7 +124,7 @@ function MobileList({
                   {p.title}
                 </h2>
                 {p.year && (
-                  <p className="text-xs text-brand/80">{p.year}</p>
+                  <p className="text-xs text-brand">{p.year}</p>
                 )}
               </div>
               {/* affordance — the deck cards previously gave no hint
@@ -157,12 +155,11 @@ function MobileList({
                   className="overflow-hidden"
                 >
                   <div className="space-y-4 px-3 pb-4">
-                    <div className="relative h-44 w-full overflow-hidden rounded-xl bg-canvas ring-1 ring-black/5">
+                    <div className="w-full overflow-hidden rounded-xl bg-surface-raised ring-1 ring-brand/10">
                       <Image
                         src={p.hero}
                         alt={p.title}
-                        fill
-                        className="object-cover"
+                        className="block h-auto w-full"
                         sizes="90vw"
                       />
                     </div>
@@ -180,163 +177,52 @@ function MobileList({
   );
 }
 
-/* ============================================================
-   Desktop: the original featured + deck layout, unchanged.
-   ============================================================ */
-function DesktopDeck({
-  projects,
-  transition: t,
-}: {
-  projects: Project[];
-  transition: Transition;
-}) {
-  const [featuredId, setFeaturedId] = useState<string | undefined>(
-    projects[0]?.id
-  );
-
-  useEffect(() => {
-    if (!projects?.length) return;
-    const exists = projects.some((p) => p.id === featuredId);
-    if (!exists) setFeaturedId(projects[0]?.id);
-  }, [projects, featuredId]);
-
-  const featured = useMemo(
-    () => projects.find((p) => p.id === featuredId) ?? projects[0] ?? null,
-    [projects, featuredId]
-  );
-  const deck = useMemo(
-    () => (featured ? projects.filter((p) => p.id !== featured.id) : projects),
-    [projects, featured]
-  );
-
-  const isMostRecent = featured?.id === projects[0]?.id;
-
+function DesktopDeck({ projects }: { projects: Project[] }) {
+  const [selected, setSelected] = useState(projects[0]?.id);
   return (
     <div className="hidden md:block">
-      <LayoutGroup id="projects">
-        <AnimatePresence mode="popLayout" initial={false}>
-          {featured && (
-            <motion.article
-              key={featured.id}
-              layout
-              transition={t}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              className="mb-10 rounded-2xl bg-transparent p-6 shadow-[0_18px_40px_-16px_rgba(91,58,41,0.35)] ring-1 ring-brand/15"
-              aria-label={`Featured project: ${featured.title}`}
-            >
-              <div className="mb-3 flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-brand uppercase">
-                  <span className="inline-block h-2 w-2 rounded-full bg-brand" />
-                  {isMostRecent ? "Most Recent" : "Featured"}
-                </span>
-                {featured.year && (
-                  <span className="text-xs text-brand/80">{featured.year}</span>
-                )}
+      {/* Overlapping panels reserve the tallest detail height, so the grid
+          below stays still even when the incoming description is longer. */}
+      <section aria-label="Featured project" className="mb-8 grid rounded-2xl border border-brand/25 bg-surface p-6">
+        {projects.map((p) => {
+          const active = p.id === selected;
+          return (
+            <article key={p.id} inert={!active} aria-hidden={!active}
+              className={`col-start-1 row-start-1 grid grid-cols-2 items-start gap-6 transition-opacity duration-300 motion-reduce:transition-none ${active ? "z-10 opacity-100" : "pointer-events-none opacity-0"}`}>
+              <Image src={p.hero} alt={`${p.title} screenshot`} sizes="(min-width: 1200px) 550px, 48vw" className="block h-auto w-full rounded-lg" />
+              <div>
+                <p className="text-xs tracking-widest text-brand">{p.year}</p>
+                <h2 className="my-2 text-h2 font-medium text-brand-strong">{p.title}</h2>
+                <p className="mb-4 text-ink">{p.blurb}</p>
+                <Tags tags={p.tags} />
+                <ProjectLinks links={p.links} className="mt-4" />
               </div>
-
-              <motion.div
-                layoutId={`card-${featured.id}`}
-                transition={t}
-                className="grid items-start gap-5 md:grid-cols-2"
-              >
-                <motion.div
-                  layoutId={`imgwrap-${featured.id}`}
-                  transition={t}
-                  className="relative h-72 w-full overflow-hidden rounded-xl bg-surface ring-1 ring-black/5"
-                >
-                  <Image
-                    src={featured.hero}
-                    alt={featured.title}
-                    fill
-                    className="object-cover"
-                    sizes="600px"
-                  />
-                </motion.div>
-
-                <div>
-                  <motion.h2
-                    layoutId={`title-${featured.id}`}
-                    transition={t}
-                    className="text-h2 font-semibold text-brand-strong"
-                  >
-                    {featured.title}
-                  </motion.h2>
-                  <p className="mt-2 text-brand">{featured.blurb}</p>
-                  <div className="mt-4">
-                    <Tags tags={featured.tags} />
-                  </div>
-                  <ProjectLinks links={featured.links} className="mt-5" />
-                </div>
-              </motion.div>
-            </motion.article>
-          )}
-        </AnimatePresence>
-
-        <section
-          aria-label="Other projects"
-          className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-        >
-          {deck.map((p) => (
-            <motion.button
-              key={p.id}
-              layout
-              transition={t}
-              onClick={() => setFeaturedId(p.id)}
-              className="group cursor-pointer overflow-hidden rounded-2xl bg-surface text-left ring-1 ring-brand/10 transition-transform hover:-translate-y-1"
-              aria-label={`Feature ${p.title}`}
-            >
-              <motion.div layoutId={`card-${p.id}`} transition={t}>
-                <motion.div
-                  layoutId={`imgwrap-${p.id}`}
-                  transition={t}
-                  className="relative h-44 w-full bg-canvas"
-                >
-                  <Image
-                    src={p.hero}
-                    alt={p.title}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 50vw, 33vw"
-                  />
-                </motion.div>
-                <div className="p-4">
-                  <motion.h2
-                    layoutId={`title-${p.id}`}
-                    transition={t}
-                    className="text-h3 font-semibold text-brand-strong"
-                  >
-                    {p.title}
-                  </motion.h2>
-                  <p className="mt-1 text-sm text-brand/90">{p.blurb}</p>
-                </div>
-              </motion.div>
-            </motion.button>
-          ))}
-        </section>
-      </LayoutGroup>
+            </article>
+          );
+        })}
+      </section>
+      <div role="group" aria-label="Select a featured project" className="grid grid-cols-2 gap-5 lg:grid-cols-3">
+        {projects.map((p) => (
+          <button key={p.id} aria-pressed={selected === p.id} onClick={() => setSelected(p.id)}
+            className="flex cursor-pointer flex-col overflow-hidden rounded-xl border border-brand/20 bg-surface text-left transition-colors hover:border-brand/70 aria-pressed:border-brand">
+            <Image src={p.hero} alt="" sizes="(min-width: 1024px) 33vw, 50vw" className="block aspect-[2/1] h-auto w-full object-cover" />
+            <span className="flex w-full items-baseline justify-between gap-3 p-4">
+              <span className="text-h3 font-medium text-brand-strong">{p.title}</span>
+              <span className="text-xs text-brand">{p.year}</span>
+            </span>
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
 
 export default function ProjectsIsland({ projects }: { projects: Project[] }) {
-  const reduce = useReducedMotion();
-  const transition = useMemo<Transition>(
-    () =>
-      reduce
-        ? { type: "tween", duration: 0.2, ease: "linear" }
-        : { type: "spring", stiffness: 260, damping: 28 },
-    [reduce]
-  );
-
-  /* Both trees are rendered and toggled with CSS rather than a media-query
-     hook, so there is no hydration flash. Neither uses priority images, so
-     the display:none tree never triggers a download. */
+  const reduced = useReducedMotion();
   return (
     <>
-      <MobileList projects={projects} transition={transition} />
-      <DesktopDeck projects={projects} transition={transition} />
+      <MobileList projects={projects} transition={{ duration: reduced ? 0 : 0.26, ease: "easeInOut" }} />
+      <DesktopDeck projects={projects} />
     </>
   );
 }

@@ -77,7 +77,7 @@ const poppins = Poppins({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#5B3A29",
+  themeColor: "#220000",
   viewportFit: "cover",
 };
 

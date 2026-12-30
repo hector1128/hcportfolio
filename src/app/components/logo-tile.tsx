@@ -13,8 +13,8 @@ export default function LogoTile({
   return (
     <button
       onClick={(event) => onOpen(event.currentTarget)}
-      className="group relative flex w-full cursor-pointer flex-col overflow-hidden rounded-2xl bg-surface
-                 text-left shadow-[0_10px_24px_-12px_rgba(91,58,41,0.35)] ring-1 ring-brand/10
+      className="group relative flex w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-brand/25 bg-surface
+                 text-left shadow-[0_10px_24px_-12px_rgba(91,58,41,0.35)]
                  transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40
                  active:scale-[0.98] md:aspect-square md:block"
       aria-label={`${exp.company} — ${exp.role} (${exp.years})`}
@@ -37,15 +37,15 @@ export default function LogoTile({
           opacity-0 until hover, so on touch every tile was an unlabelled
           logo. Reveal-on-hover is kept only where hover actually exists. */}
       <div
-        className="w-full bg-brand/90 px-3 py-2.5 text-on-brand
+        className="w-full bg-surface-raised px-3 py-2.5 text-brand
                    md:absolute md:inset-x-0 md:bottom-0 md:px-4 md:py-3
                    md:translate-y-3 md:opacity-0 md:transition-all md:duration-300
                    md:group-hover:translate-y-0 md:group-hover:opacity-100
                    md:group-focus-visible:translate-y-0 md:group-focus-visible:opacity-100"
       >
-        <p className="text-sm font-semibold tracking-wide">{exp.company}</p>
-        <p className="text-xs opacity-90">{exp.role}</p>
-        <p className="text-xs opacity-75">{exp.years}</p>
+        <p className="text-sm font-semibold tracking-wide text-brand-strong">{exp.company}</p>
+        <p className="text-xs">{exp.role}</p>
+        <p className="text-xs">{exp.years}</p>
       </div>
     </button>
   );

@@ -1,43 +1,73 @@
-// components/BackgroundDecor.tsx
+"use client";
+
+import { useEffect, useRef } from "react";
+
+const DRAW_MS = 9000;
+const FADE_MS = 8000;
+
 export default function BackgroundDecor() {
-  return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
-      {/* dotted field (covers viewport, moves on CSS animation) */}
-      <svg
-        className="absolute inset-0 w-[100dvw] h-[100dvh] animate-dotmove"
-        preserveAspectRatio="none"
-      >
-        <defs>
-          <pattern
-            id="dots"
-            x="0"
-            y="0"
-            width="32"
-            height="32"
-            patternUnits="userSpaceOnUse"
-          >
-            {/* barely-visible dots */}
-            <circle cx="1.5" cy="1.5" r="1.5" fill="black" fillOpacity="0.12" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#dots)" />
-      </svg>
+  const hostRef = useRef<HTMLDivElement>(null);
 
-      {/* soft blobs */}
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!host) return;
 
-      <div
-        className="absolute -top-[30vw] -left-[30vw] w-[60vw] h-[60vw] bg-black rounded-full blur-3xl
-             opacity-0 sm:opacity-10
-             sm:-top-[15vw] sm:-left-[15vw] sm:w-[45vw] sm:h-[45vw]"
-      />
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    let revision = 0;
+    let dispose: (() => void) | undefined;
+    let resizeTimer: ReturnType<typeof setTimeout>;
 
-      <div
-        className="absolute right-[-10vw] bottom-[-10vw] w-[80vw] h-[40vw] bg-black/2 rounded-full blur-3xl rotate-12
-                      sm:right-[2vw] sm:bottom-[5vw] sm:w-[60vw] sm:h-[30vw]"
-      />
+    async function play(current: number) {
+      const [{ default: p5 }, { default: topology }] = await Promise.all([
+        import("p5/lib/p5.min"),
+        import("vanta/dist/vanta.topology.min"),
+      ]);
+      if (!host || current !== revision) return;
 
-      {/* subtle divider – hide on mobile */}
-      <div className="hidden sm:block absolute left-1/2 top-[30vh] -translate-x-1/2 w-[85%] h-px bg-black/2 blur-md rounded-full" />
-    </div>
-  );
+      const effect = topology({
+        el: host, p5, color: 0xdecd83, backgroundColor: 0x220000,
+        mouseControls: true, touchControls: true, gyroControls: false,
+        minHeight: 200, minWidth: 200, scale: 1, scaleMobile: 1,
+      });
+      // Recreate the flow field on resize instead of stretching the old one.
+      window.removeEventListener("resize", effect.resize);
+      const fade = host.animate([{ opacity: .78 }, { opacity: 0 }], {
+        delay: DRAW_MS, duration: FADE_MS, easing: "ease-in-out", fill: "both",
+      });
+      dispose = () => {
+        fade.onfinish = null;
+        effect.destroy();
+        fade.cancel();
+      };
+      fade.onfinish = refresh;
+    }
+
+    function refresh() {
+      const current = ++revision;
+      dispose?.();
+      dispose = undefined;
+      if (!document.hidden && !reducedMotion.matches) {
+        void play(current).catch(() => { /* Keep the static backdrop if loading fails. */ });
+      }
+    }
+
+    function resize() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(refresh, 200);
+    }
+    refresh();
+    window.addEventListener("resize", resize);
+    reducedMotion.addEventListener("change", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      revision++;
+      clearTimeout(resizeTimer);
+      dispose?.();
+      window.removeEventListener("resize", resize);
+      reducedMotion.removeEventListener("change", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
+
+  return <div aria-hidden className="portfolio-backdrop"><div ref={hostRef} className="topology-host" /></div>;
 }

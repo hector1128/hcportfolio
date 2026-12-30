@@ -20,7 +20,7 @@ export default function Home() {
            25%-black slab 25px downward, which read as a hard grey bar under
            the card rather than an elevation cue. */
         className="fade-onload mx-auto mt-6 grid max-w-5xl grid-cols-1 gap-6
-                   rounded-xl border border-brand/25 bg-canvas/70 p-5
+                   rounded-xl border border-brand/25 bg-surface/90 p-5
                    shadow-[0_18px_40px_-16px_rgba(91,58,41,0.35)]
                    md:mt-10 md:grid-cols-2 md:gap-8 md:p-10"
       >
@@ -28,8 +28,8 @@ export default function Home() {
             photo on mobile, back to the left at md+. */}
         <div className="order-2 flex flex-col justify-between md:order-1">
           <div>
-            <h1 className="pb-3 text-h1 leading-tight font-semibold text-brand md:pb-6 md:text-display">
-              HECTOR CORDERO
+            <h1 className="hero-title pb-3 leading-[0.95] font-medium tracking-[-0.06em] text-brand-strong md:pb-6">
+              Hector Cordero
             </h1>
             <Typewriter
               text={"On a journey to make the world a better place..."}
@@ -48,7 +48,7 @@ export default function Home() {
                          focus-visible:ring-offset-2 focus-visible:ring-offset-canvas focus-visible:outline-none"
             >
               <ResumeIcon />
-              View Resume
+              Resume
             </Link>
 
             <div className="flex gap-3">
@@ -70,8 +70,8 @@ export default function Home() {
           <Image
             src="/home/main.jpg"
             alt="Hector Cordero"
-            width={1024}
-            height={1024}
+            width={6000}
+            height={4000}
             sizes="(min-width: 768px) 32rem, 100vw"
             quality={90}
             priority
@@ -81,7 +81,7 @@ export default function Home() {
             className="h-auto w-full rounded-lg border-2 border-brand/70 object-cover
                        shadow-lg transition-all duration-200
                        md:max-w-[32rem] md:shadow-2xl md:hover:scale-105
-                       md:hover:drop-shadow-[0_0_16px_white]"
+                       motion-reduce:transition-none motion-reduce:hover:scale-100"
           />
         </div>
       </div>
